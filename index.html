@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Realm of a Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b110e;--forest:#14221a;--gold:#d9ac4f;--gold2:#f3d98b;--parch:#e9dcb8;--ink:#2a1d0e;--ember:#e8742c;--elf:#86b894;--dim:#a79c7c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--parch);font:21px/1.55 "EB Garamond",serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;z-index:-2;background:linear-gradient(#050806,#0f1d17 55%,#2a2312 100%)}
+#embers{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.mtn{position:fixed;left:0;right:0;bottom:0;z-index:-1;height:42vh;pointer-events:none;will-change:transform}
+.mtn svg{width:100%;height:100%;display:block}
+main{max-width:1080px;margin:0 auto;padding:0 22px 90px}
+h1,h2,h3{font-family:Cinzel,serif}
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding-top:40px}
+.medal{width:150px;height:150px;border-radius:50%;margin:0 auto 22px;padding:6px;background:conic-gradient(var(--gold),#6b4f1c,var(--gold2),#6b4f1c,var(--gold));box-shadow:0 0 40px #d9ac4f66,0 0 90px #e8742c33;animation:glow 4s ease-in-out infinite alternate}
+.medal img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--night);background:var(--forest)}
+@keyframes glow{to{box-shadow:0 0 60px #f3d98baa,0 0 120px #e8742c55}}
+h1{font-family:"Cinzel Decorative";font-size:clamp(38px,8vw,92px);line-height:1.05;color:var(--gold2);text-shadow:0 2px 0 #6b4f1c,0 0 40px #d9ac4f66}
+.epithet{font-style:italic;color:var(--dim);margin:14px auto 26px;max-width:46ch;font-size:23px}
+.cta{display:inline-block;font-family:Cinzel;font-weight:700;color:var(--ink);background:linear-gradient(var(--gold2),var(--gold));text-decoration:none;padding:12px 30px;border:2px solid #6b4f1c;border-radius:3px;margin:6px;box-shadow:0 4px 0 #6b4f1c;transition:transform .12s,box-shadow .12s}
+.cta:hover,.cta:focus-visible{transform:translateY(2px);box-shadow:0 2px 0 #6b4f1c;outline:none}
+.cta.alt{background:transparent;color:var(--gold2);box-shadow:none;border-color:var(--gold)}
+.divider{height:22px;margin:70px auto 30px;background:linear-gradient(90deg,#0000,var(--gold),#0000) center/100% 1px no-repeat;position:relative}
+.divider::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--night);padding:0 14px;color:var(--gold)}
+h2{font-size:clamp(28px,4vw,40px);color:var(--gold2);text-align:center}
+.lede{text-align:center;color:var(--dim);font-style:italic;margin:6px 0 30px}
+.scroll{background:linear-gradient(#efe3c2,#dcc994);color:var(--ink);padding:34px 40px;border-radius:6px;box-shadow:0 0 0 3px #6b4f1c,0 20px 50px #000a,inset 0 0 60px #8a6a2a55;position:relative}
+.scroll p{font-size:23px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;font-family:Cinzel;font-size:15px;color:#5a4220}
+.facts b{font-size:22px;color:#2a1d0e}
+.layout{display:grid;grid-template-columns:1fr 350px;gap:24px;align-items:start}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.chip{font:600 14px Cinzel;color:var(--parch);background:#14221acc;border:1px solid #6b4f1c;padding:6px 14px;border-radius:20px;cursor:pointer}
+.chip[aria-pressed=true],.chip:hover{background:var(--gold);color:var(--ink);outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.slot{--c:var(--dim);font:inherit;color:inherit;background:radial-gradient(circle at 50% 30%,#223427,#0e1812);border:2px solid var(--c);border-radius:8px;padding:14px 8px 10px;cursor:pointer;text-align:center;transition:transform .15s,box-shadow .15s;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.slot:hover,.slot:focus-visible,.slot[aria-pressed=true]{transform:translateY(-5px) rotate(-1deg);box-shadow:0 0 24px var(--c);outline:none}
+.slot svg{width:76px;height:76px;color:var(--c);filter:drop-shadow(0 0 6px var(--c))}
+.slot span{display:block;font:600 14px Cinzel;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-legendary{--c:#f3d98b}.r-epic{--c:var(--ember)}.r-rare{--c:var(--elf)}.r-common{--c:#9b8f6c}
+.inspect{position:sticky;top:16px;background:linear-gradient(#efe3c2,#dcc994);color:var(--ink);padding:24px;border-radius:6px;box-shadow:0 0 0 3px #6b4f1c,0 16px 40px #000a}
+.inspect svg{width:110px;height:110px;display:block;margin:0 auto 6px;color:var(--ink)}
+.inspect h3{text-align:center;font-size:22px;word-break:break-word}
+.tag{text-align:center;font:700 14px Cinzel;color:#8a3d0c;margin:2px 0 12px}
+.inspect p{min-height:3.2em}
+.stats{display:flex;gap:10px;margin:14px 0}
+.stats div{flex:1;border:1px solid #6b4f1c;padding:6px 8px;text-align:center;font:600 13px Cinzel}
+.stats b{display:block;font-size:22px}
+.inspect .cta{display:block;text-align:center}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px}
+.skills h3{color:var(--gold);margin-bottom:12px;font-size:20px}
+.sk{margin:12px 0}
+.sk div{display:flex;justify-content:space-between;font:600 15px Cinzel}
+.track{height:10px;background:#0006;border:1px solid #6b4f1c;border-radius:6px;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a3d0c,var(--ember),var(--gold2));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.runes{display:flex;flex-wrap:wrap;gap:8px}
+.runes span{border:1px solid var(--gold);border-radius:4px;padding:3px 12px;font:600 14px Cinzel;color:var(--gold2);background:#d9ac4f14}
+.note{text-align:center;color:var(--ember);font-style:italic;margin:16px 0}
+footer{text-align:center;color:var(--dim);font-style:italic;margin-top:80px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.inspect{position:static;order:-1}.scroll{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div><canvas id="embers" aria-hidden="true"></canvas>
+<div class="mtn" id="far" style="opacity:.55"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="#0d1a15" d="M0 300V190l90-70 70 40 110-110 90 80 80-50 120 120 110-100 100 90 90-60 120 110 120-70 100 70V300z"/></svg></div>
+<div class="mtn" id="near" style="height:26vh"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path fill="#060a08" d="M0 200V120l120-50 90 60 140-80 110 90 130-70 150 90 120-60 140 70 100-30V200z"/></svg></div>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="medal"><img id="avatar" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+      <h1 id="name">Wanderer</h1>
+      <p class="epithet" id="bio">A traveller of the realm of code, forging tools in the fires of the keyboard.</p>
+      <a class="cta" href="#armoury">Enter the Armoury</a>
+      <a class="cta alt" href="#lore">Read my Lore</a>
+      <a class="cta alt" id="ghlink" href="https://github.com" target="_blank" rel="noopener">Visit the Keep</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+  <h2>The Tale So Far</h2>
+  <p class="lede">An introduction to the one who walks these roads</p>
+  <div class="scroll">
+    <p id="intro">Every great journey starts with a single commit.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+
+  <div class="divider" id="armoury"></div>
+  <h2>The Armoury</h2>
+  <p class="lede">Every repository is an artifact, forged and gathered here automatically</p>
+  <div class="tools" id="filters"></div>
+  <p class="note" id="msg" hidden></p>
+  <div class="layout">
+    <div class="grid" id="grid"></div>
+    <aside class="inspect" id="inspect" aria-live="polite"></aside>
+  </div>
+
+  <div class="divider" id="lore"></div>
+  <h2>Crafts &amp; Lore</h2>
+  <p class="lede">Mastery measured from the languages used across the armoury</p>
+  <div class="skills">
+    <div><h3>Crafts (by repositories)</h3><div id="bars"></div></div>
+    <div><h3>Lore &amp; Tools</h3><div class="runes" id="runes"></div></div>
+  </div>
+
+  <footer>The road goes ever on. New artifacts appear here the moment they are forged on GitHub.</footer>
+</main>
+
+<script>
+/* ===== OPTIONAL SETTINGS (everything works without them) =====
+   Username is detected automatically if this page is hosted at USERNAME.github.io,
+   or you can open the page as  ?user=yourname  . You may also set it here. */
+const CONFIG={
+  USERNAME:"",
+  EXTRA_SKILLS:["Git","Docker","Linux","REST APIs","SQL"],   // add your own tools and frameworks
+  INTRO:"",   // leave empty to use your GitHub bio; or write your own introduction
+  HIDE_REPOS:[]  // repo names to hide, e.g. ["old-test"]
+};
+/* ============================================================ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON={
+ sword:'<path d="M50 6l7 10v46H43V16z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 14v48M28 62h44M50 62v22M44 88h12" stroke="currentColor" stroke-width="4" fill="none"/>',
+ ring:'<circle cx="50" cy="58" r="26" fill="none" stroke="currentColor" stroke-width="8"/><path d="M38 28l12-14 12 14-12 10z" fill="currentColor"/>',
+ staff:'<path d="M42 94L58 20" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="16" r="4" fill="currentColor"/><path d="M48 30l-12-6M52 40l-14 0" stroke="currentColor" stroke-width="3"/>',
+ tome:'<path d="M20 14h54a6 6 0 016 6v66H26a6 6 0 01-6-6z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M30 14v72M44 34h24M44 48h24M44 62h14" stroke="currentColor" stroke-width="3"/>',
+ shield:'<path d="M50 8l34 12v26c0 22-15 36-34 46C31 82 16 68 16 46V20z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M50 22v58M30 44h40" stroke="currentColor" stroke-width="4"/>',
+ bow:'<path d="M32 10c42 14 42 66 0 80" fill="none" stroke="currentColor" stroke-width="5"/><path d="M32 10v80M20 50h58" stroke="currentColor" stroke-width="2"/><path d="M78 50l-10-6v12z" fill="currentColor"/>',
+ amulet:'<path d="M26 8c0 30 12 36 24 36S74 38 74 8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 44l16 20-16 28-16-28z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="66" r="5" fill="currentColor"/>',
+ scroll:'<path d="M26 14h48v62a10 10 0 01-10 10H26a10 10 0 000-20V14zM26 14a10 10 0 000 20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M38 34h26M38 48h26M38 62h16" stroke="currentColor" stroke-width="3"/>'
+};
+const ALL=Object.keys(ICON);
+const BYLANG={Python:"tome",JavaScript:"staff",TypeScript:"staff","Jupyter Notebook":"scroll",Java:"shield",Kotlin:"shield",Rust:"sword",Go:"sword",C:"sword","C++":"sword","C#":"sword",HTML:"scroll",CSS:"scroll",Shell:"ring",PHP:"bow",Ruby:"amulet",Swift:"bow",Dart:"bow"};
+const hash=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7);
+const kind=r=>BYLANG[r.language]||ALL[Math.abs(hash(r.name))%ALL.length];
+const svg=k=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+ICON[k]+'</svg>';
+const rarity=r=>r.stargazers_count>=100?"legendary":r.stargazers_count>=20?"epic":r.stargazers_count>=3?"rare":"common";
+const SAMPLE=[
+ {name:"sword-of-sorting",language:"Go",description:"A blade that cuts through unsorted data.",stargazers_count:120,forks_count:14,html_url:"#",topics:["algorithms"]},
+ {name:"palantir-dashboard",language:"TypeScript",description:"A seeing stone for your metrics.",stargazers_count:34,forks_count:5,html_url:"#",topics:["react","dashboard"]},
+ {name:"tome-of-notes",language:"Python",description:"A tome that records everything you learn.",stargazers_count:6,forks_count:1,html_url:"#",topics:["cli"]},
+ {name:"elven-bow-api",language:"PHP",description:"A swift API that never misses.",stargazers_count:1,forks_count:0,html_url:"#",topics:["api"]}
+];
+let repos=[],shown=[],filter="All";
+
+function getUser(){
+  const q=new URLSearchParams(location.search).get("user");
+  if(q)return q;
+  if(CONFIG.USERNAME)return CONFIG.USERNAME;
+  const m=location.hostname.match(/^([^.]+)\.github\.io$/);
+  return m?m[1]:"";
+}
+async function gh(path){const r=await fetch("https://api.github.com"+path);if(!r.ok)throw new Error(r.status);return r.json()}
+
+async function init(){
+  embers();parallax();
+  const user=getUser();let profile=null;
+  if(user){
+    try{
+      profile=await gh("/users/"+user);
+      let all=[],p=1,page;
+      do{page=await gh("/users/"+user+"/repos?per_page=100&sort=updated&page="+p++);all=all.concat(page)}while(page.length===100&&p<6);
+      repos=all.filter(r=>!r.fork&&!CONFIG.HIDE_REPOS.includes(r.name));
+    }catch(e){say("The scouts could not reach GitHub just now, so sample artifacts are shown. Refresh to try again.")}
+  }else say("To summon your own repositories, open this page with ?user=YOUR_GITHUB_NAME or set USERNAME in the settings. Sample artifacts are shown meanwhile.");
+  if(!repos.length)repos=SAMPLE;
+  fillProfile(profile,user);
+  repos.sort((a,b)=>b.stargazers_count-a.stargazers_count||new Date(b.pushed_at||0)-new Date(a.pushed_at||0));
+  filters();draw();skills();
+}
+function say(t){const m=$("msg");m.textContent=t;m.hidden=false}
+function fillProfile(p,user){
+  if(p){
+    $("name").textContent=p.name||p.login;document.title=(p.name||p.login)+" | The Realm";
+    $("avatar").src=p.avatar_url;$("avatar").alt=p.login;
+    $("ghlink").href=p.html_url;
+    if(p.bio)$("bio").textContent=p.bio;
+  }else if(user)$("name").textContent=user;
+  const intro=CONFIG.INTRO||(p&&p.bio?p.bio+" Below you will find the artifacts I have forged and the crafts I have mastered.":"I am a traveller of the realm of code. Below you will find the artifacts I have forged and the crafts I have mastered.");
+  $("intro").textContent=intro;
+  const stars=repos.reduce((a,r)=>a+r.stargazers_count,0);
+  const f=[["Artifacts",repos.length],["Stars gathered",stars]];
+  if(p){f.push(["Followers",p.followers]);if(p.location)f.push(["Homeland",p.location]);if(p.company)f.push(["Guild",p.company]);f.push(["Joined the realm",new Date(p.created_at).getFullYear()])}
+  $("facts").innerHTML=f.map(x=>"<span>"+esc(x[0])+"<br><b>"+esc(x[1])+"</b></span>").join("");
+}
+function filters(){
+  const langs=[...new Set(repos.map(r=>r.language).filter(Boolean))];
+  $("filters").innerHTML="";
+  ["All",...langs].forEach(l=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=l;b.setAttribute("aria-pressed",l===filter);b.onclick=()=>{filter=l;filters();draw()};$("filters").appendChild(b)});
+}
+function draw(){
+  shown=repos.filter(r=>filter==="All"||r.language===filter);
+  const g=$("grid");g.innerHTML="";
+  shown.forEach((r,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="slot r-"+rarity(r);b.style.animationDelay=Math.min(i*40,800)+"ms";b.setAttribute("aria-pressed","false");
+    b.innerHTML=svg(kind(r))+"<span>"+esc(r.name)+"</span>";b.onclick=()=>pick(i);g.appendChild(b);
+  });
+  if(shown.length)pick(0);
+}
+function pick(i){
+  const r=shown[i],t=rarity(r);
+  [...$("grid").children].forEach((c,j)=>c.setAttribute("aria-pressed",j===i));
+  const up=r.pushed_at?new Date(r.pushed_at).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"";
+  $("inspect").innerHTML=svg(kind(r))+"<h3>"+esc(r.name)+"</h3><div class='tag'>"+t.toUpperCase()+" ARTIFACT &middot; "+esc(r.language||"Unknown craft")+"</div><p>"+esc(r.description||"Its purpose is yet unwritten.")+"</p><div class='stats'><div>Stars<b>"+r.stargazers_count+"</b></div><div>Forks<b>"+r.forks_count+"</b></div></div>"+(up?"<p style='font-size:17px'>Last tended on "+up+"</p>":"")+"<a class='cta' href='"+esc(r.html_url)+"' target='_blank' rel='noopener'>Examine the Artifact</a>";
+}
+function skills(){
+  const c={};repos.forEach(r=>{if(r.language)c[r.language]=(c[r.language]||0)+1});
+  const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,8),max=top[0]?top[0][1]:1;
+  $("bars").innerHTML=top.map(([l,n])=>"<div class='sk'><div><span>"+esc(l)+"</span><span>"+n+" repo"+(n>1?"s":"")+"</span></div><div class='track'><i data-w='"+Math.round(n/max*100)+"'></i></div></div>").join("");
+  const topics=new Set(CONFIG.EXTRA_SKILLS);repos.forEach(r=>(r.topics||[]).forEach(t=>topics.add(t)));
+  $("runes").innerHTML=[...topics].map(t=>"<span>"+esc(t)+"</span>").join("");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%");io.disconnect()}}));
+  io.observe($("bars"));
+}
+function parallax(){
+  const f=$("far"),n=$("near");
+  addEventListener("scroll",()=>{const y=scrollY;f.style.transform="translateY("+y*.06+"px)";n.style.transform="translateY("+y*.12+"px)"},{passive:true});
+}
+function embers(){
+  const c=$("embers"),x=c.getContext("2d");let w,h,ps=[];
+  const size=()=>{w=c.width=innerWidth;h=c.height=innerHeight};size();addEventListener("resize",size);
+  const mk=()=>({x:Math.random()*w,y:h+10,r:Math.random()*2+.6,v:Math.random()*.8+.3,d:Math.random()*Math.PI*2,a:Math.random()*.7+.3});
+  for(let i=0;i<60;i++){const p=mk();p.y=Math.random()*h;ps.push(p)}
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  (function loop(){
+    x.clearRect(0,0,w,h);
+    ps.forEach((p,i)=>{p.y-=p.v;p.d+=.02;p.x+=Math.sin(p.d)*.5;p.a-=.0012;
+      if(p.y<-10||p.a<=0)ps[i]=mk();
+      x.beginPath();x.fillStyle="rgba(240,150,60,"+p.a+")";x.shadowColor="#e8742c";x.shadowBlur=8;x.arc(p.x,p.y,p.r,0,7);x.fill()});
+    requestAnimationFrame(loop);
+  })();
+}
+init();
+</script>
+</body>
+</html>
